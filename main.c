@@ -3,6 +3,7 @@
 #include "queue.h"
 #include "input.h"
 #include "sort.h"
+#include "test.h"
 
 void clear_line(void) {
     scanf("%*[^\n]");
@@ -81,6 +82,10 @@ void run_program(void) {
 int main(int argc, char *argv[]) {
     int repeat;
     char line[1024];
+    if (argc == 2 && strcmp(argv[1], "--test") == 0) {
+        run_tests();
+        return 0;
+    }
     if (argc == 3 && strcmp(argv[1], "--file") == 0) {
         FILE *f = fopen(argv[2], "r");
         if (f == NULL) {
