@@ -24,4 +24,4 @@ input.o: input.c input.h queue.h
 	gcc -c input.c
 
 test.o: test.c test.h queue.h sort.h
-	gcc -c test.c
+	gcc -c test.c 
