@@ -48,7 +48,7 @@ void run_program(void) {
         printf("Ошибка ввода или выделения памяти\n");
         return;
     }
-    if (queue_is_empty(original)) {
+    if (original->head == NULL) {
         printf("Очередь пуста\n");
         queue_free(original);
         return;
@@ -56,23 +56,19 @@ void run_program(void) {
     Queue *q_straight = queue_copy(original);
     Queue *q_hoare = queue_copy(original);
     if (q_straight == NULL || q_hoare == NULL) {
-        if (q_straight != NULL) {
-            queue_free(q_straight);
-        }
-        if (q_hoare != NULL) {
-            queue_free(q_hoare);
-        }
+        queue_free(q_straight);
+        queue_free(q_hoare);
         queue_free(original);
         return;
     }
     printf("Исходная очередь: ");
-    queue_print(original);
+    write_queue(stdout, original);
     sort_straight(q_straight);
     printf("Сортировка прямым выбором: ");
-    queue_print(q_straight);
+    write_queue(stdout, q_straight);
     sort_hoare(q_hoare);
     printf("Сортировка Хоара: ");
-    queue_print(q_hoare);
+    write_queue(stdout, q_hoare);
     write_to_file("result.txt", original, q_straight);
     queue_free(original);
     queue_free(q_straight);
@@ -83,7 +79,11 @@ int main(int argc, char *argv[]) {
     int repeat;
     char line[1024];
     if (argc == 2 && strcmp(argv[1], "--test") == 0) {
-        run_tests();
+        if (!run_tests()) {
+            printf("Ошибка выполнения тестов\n");
+            return 1;
+        }
+        printf("Результаты сохранены в time.csv\n");
         return 0;
     }
     if (argc == 3 && strcmp(argv[1], "--file") == 0) {

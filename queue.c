@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <stdlib.h>
 #include "queue.h"
 
@@ -12,23 +11,19 @@ Queue *queue_create(void) {
     return q;
 }
 
-int queue_is_empty(Queue *q) {
-    return q->head == NULL;
-}
-
 void queue_push(Queue *q, int value) {
     Node *new_node = malloc(sizeof(Node));
     if (new_node == NULL) {
-        return; 
+        return;
     }
     new_node->number = value;
     new_node->next = NULL;
-    if (q->head == NULL) { 
+    if (q->head == NULL) {
         q->head = new_node;
         q->tail = new_node;
-    } else {                       
-        q->tail->next = new_node;  
-        q->tail = new_node;        
+    } else {
+        q->tail->next = new_node;
+        q->tail = new_node;
     }
 }
 
@@ -46,52 +41,30 @@ int queue_pop(Queue *q) {
     return value;
 }
 
-int queue_front(Queue *q) {
-    if (q->head == NULL) {
-        return 0;
-    }
-    return q->head->number;
-}
-
-void queue_print(Queue *q) {
-    Node *cur = q->head;
-    while (cur != NULL) {
-        printf("%d ", cur->number);
-        cur = cur->next;
-    }
-    printf("\n");
-}
-
 void queue_free(Queue *q) {
-    Node *cur = q->head;
-    while (cur != NULL) {
-        Node *tmp = cur;
-        cur = cur->next;
-        free(tmp);
+    if (q == NULL) {
+        return;
+    }
+    while (q->head != NULL) {
+        queue_pop(q);
     }
     free(q);
 }
-int queue_size(Queue *q) {
-    int count = 0;
-    Node *cur = q->head;
-    while (cur != NULL) {
-        count++;
-        cur = cur->next;
-    }
-    return count;
-}
+
 Queue *queue_copy(Queue *q) {
     Queue *copy = queue_create();
     Queue *temp = queue_create();
     if (copy == NULL || temp == NULL) {
+        queue_free(copy);
+        queue_free(temp);
         return NULL;
     }
-    while (!queue_is_empty(q)) {
+    while (q->head != NULL) {
         int val = queue_pop(q);
         queue_push(copy, val);
         queue_push(temp, val);
     }
-    while (!queue_is_empty(temp)) {
+    while (temp->head != NULL) {
         queue_push(q, queue_pop(temp));
     }
     queue_free(temp);

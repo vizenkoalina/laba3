@@ -1,6 +1,6 @@
 #ifndef TEST_H
 #define TEST_H
 
-void run_tests(void);
+int run_tests(void);
 
 #endif

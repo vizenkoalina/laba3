@@ -22,14 +22,22 @@ Queue *read_test_file(char *filename) {
     return q;
 }
 
-void run_tests(void) {
+int run_tests(void) {
     FILE *f = fopen("time.csv", "w");
     if (f == NULL) {
-        printf("Ошибка открытия файла\n");
-        return;
+        return 0;
     }
     fprintf(f, "n,straight,hoare\n");
+    int sizes[] = {1, 2, 3, 5, 10, 20, 50, 100, 200, 300,
+                   400, 500, 600, 700, 800, 900};
     char *filenames[] = {
+        "tests/1.txt",
+        "tests/2.txt",
+        "tests/3.txt",
+        "tests/5.txt",
+        "tests/10.txt",
+        "tests/20.txt",
+        "tests/50.txt",
         "tests/100.txt",
         "tests/200.txt",
         "tests/300.txt",
@@ -40,45 +48,44 @@ void run_tests(void) {
         "tests/800.txt",
         "tests/900.txt"
     };
-    int i;
-    int n;
-    clock_t start, end;
-    float time_straight, time_hoare;
-    for (i = 0; i < 9; i++) {
-        n = (i + 1) * 100;
+    for (int i = 0; i < 16; i++) {
+        int n = sizes[i];
+        int repeats = 20;
+        if (n <= 50) {
+            repeats = 1000;
+        }
         Queue *original = read_test_file(filenames[i]);
         if (original == NULL) {
-            printf("Ошибка чтения %s\n", filenames[i]);
             fclose(f);
-            return;
+            return 0;
         }
-        Queue *q_straight = queue_copy(original);
-        Queue *q_hoare = queue_copy(original);
-        if (q_straight == NULL || q_hoare == NULL) {
-            if (q_straight != NULL) {
+        float time_straight = 0;
+        float time_hoare = 0;
+        for (int j = 0; j < repeats; j++) {
+            Queue *q_straight = queue_copy(original);
+            Queue *q_hoare = queue_copy(original);
+            if (q_straight == NULL || q_hoare == NULL) {
                 queue_free(q_straight);
-            }
-            if (q_hoare != NULL) {
                 queue_free(q_hoare);
+                queue_free(original);
+                fclose(f);
+                return 0;
             }
-            queue_free(original);
-            fclose(f);
-            return;
+            clock_t start = clock();
+            sort_straight(q_straight);
+            clock_t end = clock();
+            time_straight += (float)(end - start) / CLOCKS_PER_SEC;
+            start = clock();
+            sort_hoare(q_hoare);
+            end = clock();
+            time_hoare += (float)(end - start) / CLOCKS_PER_SEC;
+            queue_free(q_straight);
+            queue_free(q_hoare);
         }
-        start = clock();
-        sort_straight(q_straight);
-        end = clock();
-        time_straight = (float)(end - start) / CLOCKS_PER_SEC;
-        start = clock();
-        sort_hoare(q_hoare);
-        end = clock();
-        time_hoare = (float)(end - start) / CLOCKS_PER_SEC;
-        fprintf(f, "%d,%.9f,%.9f\n", n, time_straight, time_hoare);
-        printf("Тест на %d элементов выполнен\n", n);
+        fprintf(f, "%d,%.9f,%.9f\n", n,
+                time_straight / repeats, time_hoare / repeats);
         queue_free(original);
-        queue_free(q_straight);
-        queue_free(q_hoare);
     }
     fclose(f);
-    printf("Результаты сохранены в time.csv\n");
+    return 1;
 }
