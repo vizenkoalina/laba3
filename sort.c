@@ -7,40 +7,31 @@ void sort_straight(Queue *q) {
     if (q == NULL || queue_is_empty(q)) {
         return;
     }
-    Queue *original = q;
-    Queue *temp = queue_create();
-    Queue *result = queue_create();
-    if (temp == NULL || result == NULL) {
-        return;
-    }
-    while (!queue_is_empty(original)) {
-        int min = queue_pop(original);
-        while (!queue_is_empty(original)) {
-            int cur = queue_pop(original);
+    int n = queue_size(q);
+    int i, j;
+    for (i = 0; i < n; i++) {
+        int min = queue_pop(q);
+        for (j = 1; j < n - i; j++) {
+            int cur = queue_pop(q);
             if (cur < min) {
-                queue_push(temp, min);
+                queue_push(q, min);
                 min = cur;
             } else {
-                queue_push(temp, cur);
+                queue_push(q, cur);
             }
         }
-        queue_push(result, min);
-        while (!queue_is_empty(temp)) {
-            queue_push(original, queue_pop(temp));
+        for (j = 0; j < i; j++) {
+            queue_push(q, queue_pop(q));
         }
+        queue_push(q, min);
     }
-    while (!queue_is_empty(result)) {
-        queue_push(original, queue_pop(result));
-    }
-    queue_free(temp);
-    queue_free(result);
 }
 
 void sort_hoare(Queue *q) {
     if (q == NULL || queue_is_empty(q)) {
         return;
     }
-    int pivot = queue_pop(q);
+    int base = queue_pop(q);
     Queue *less = queue_create();
     Queue *greater = queue_create();
     if (less == NULL || greater == NULL) {
@@ -48,7 +39,7 @@ void sort_hoare(Queue *q) {
     }
     while (!queue_is_empty(q)) {
         int cur = queue_pop(q);
-        if (cur < pivot) {
+        if (cur < base) {
             queue_push(less, cur);
         } else {
             queue_push(greater, cur);
@@ -59,7 +50,7 @@ void sort_hoare(Queue *q) {
     while (!queue_is_empty(less)) {
         queue_push(q, queue_pop(less));
     }
-    queue_push(q, pivot);
+    queue_push(q, base);
     while (!queue_is_empty(greater)) {
         queue_push(q, queue_pop(greater));
     }

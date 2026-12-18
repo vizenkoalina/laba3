@@ -71,7 +71,15 @@ void queue_free(Queue *q) {
     }
     free(q);
 }
-
+int queue_size(Queue *q) {
+    int count = 0;
+    Node *cur = q->head;
+    while (cur != NULL) {
+        count++;
+        cur = cur->next;
+    }
+    return count;
+}
 Queue *queue_copy(Queue *q) {
     Queue *copy = queue_create();
     Queue *temp = queue_create();
