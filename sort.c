@@ -9,7 +9,7 @@ void sort_straight(Queue *q) {
     if (temp == NULL) {
         return;
     }
-    int n = 0;
+    int n = 0; //колво еще не отсорт 
     while (q->head != NULL) {
         queue_push(temp, queue_pop(q));
         n++;
@@ -31,7 +31,7 @@ void sort_straight(Queue *q) {
     queue_free(temp);
 }
 
-void sort_hoare(Queue *q) {
+void sort_hoare(Queue *q) { //ВСЕ ХОРОШО НЕ ТРОГАТЬ
     if (q == NULL || q->head == NULL) {
         return;
     }
