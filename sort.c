@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "sort.h"
 
-void sort_straight(Queue *q) {
+void sort_straight_selection(Queue *q) {
     if (q == NULL || q->head == NULL) {
         return;
     }
@@ -9,24 +9,30 @@ void sort_straight(Queue *q) {
     if (temp == NULL) {
         return;
     }
-    int n = 0; //колво еще не отсорт 
     while (q->head != NULL) {
-        queue_push(temp, queue_pop(q));
-        n++;
-    }
-    while (n > 0) {
-        int min = queue_pop(temp);
-        for (int i = 1; i < n; i++) {
-            int cur = queue_pop(temp);
-            if (cur < min) {
-                queue_push(temp, min);
+        Node *memlink = q->tail;
+        int min = 0;
+        int first = 1;
+        while (1) {
+            int finished = q->head == memlink;
+            int cur = queue_pop(q);
+            if (first) {
+                min = cur;
+                first = 0;
+            } else if (cur < min) {
+                queue_push(q, min);
                 min = cur;
             } else {
-                queue_push(temp, cur);
+                queue_push(q, cur);
+            }
+            if (finished) {
+                break;
             }
         }
-        queue_push(q, min);
-        n--;
+        queue_push(temp, min);
+    }
+    while (temp->head != NULL) {
+        queue_push(q, queue_pop(temp));
     }
     queue_free(temp);
 }

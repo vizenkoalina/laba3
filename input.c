@@ -15,7 +15,7 @@ Queue *input_read_string(char *line) {
     if (strlen(line) >= sizeof(buffer)) {
         return q;
     }
-    strcpy(buffer, line);
+    strncpy(buffer, line, strlen(line));
     while (buffer[i] != '\0') {
         if (buffer[i] == ' ') {
             i += 1;

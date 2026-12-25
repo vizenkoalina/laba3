@@ -3,7 +3,7 @@
 
 #include "queue.h"
 
-void sort_straight(Queue *q);
+void sort_straight_selection(Queue *q);
 void sort_hoare(Queue *q);
 
 #endif

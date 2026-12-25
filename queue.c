@@ -2,7 +2,7 @@
 #include "queue.h"
 
 Queue *queue_create(void) {
-    Queue *q = malloc(sizeof(Queue));
+    Queue *q = (Queue*)malloc(sizeof(Queue));
     if (q == NULL) {
         return NULL;
     }
@@ -12,7 +12,7 @@ Queue *queue_create(void) {
 }
 
 void queue_push(Queue *q, int value) {
-    Node *new_node = malloc(sizeof(Node));
+    Node *new_node = (Node*)malloc(sizeof(Node));
     if (new_node == NULL) {
         return;
     }

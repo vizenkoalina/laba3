@@ -1,4 +1,4 @@
-.PHONY: all clean start
+.PHONY: all clean start graph
 
 all: laba3
 
@@ -7,6 +7,10 @@ clean:
 
 start: laba3
 	./laba3
+
+graph: laba3
+	./laba3 --test
+	.venv/bin/python3 graph.py
 
 laba3: main.o queue.o sort.o input.o test.o
 	gcc main.o queue.o sort.o test.o input.o -o laba3
@@ -24,4 +28,4 @@ input.o: input.c input.h queue.h
 	gcc -c input.c
 
 test.o: test.c test.h queue.h sort.h
-	gcc -c test.c 
+	gcc -c test.c
