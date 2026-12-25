@@ -15,6 +15,8 @@ void write_queue(FILE *f, Queue *q) {
     if (temp == NULL) {
         return;
     }
+
+    
     while (q->head != NULL) {
         int value = queue_pop(q);
         fprintf(f, "%d ", value);
